@@ -7,9 +7,13 @@ export const site = {
   tagline: "Ecosisteme inteligente, end-to-end — din 2018",
   description:
     "Inginerie, automatizări și tehnologie de ultimă generație pentru case, clădiri comerciale și spații industriale inteligente, eficiente energetic și sigure.",
-  email: "contact@miny.ro",
-  phone: "+40 700 000 000",
+  email: "office@miny.ro",
+  phone: "+40 730 177 077",
   foundedYear: 2018,
+  legalName: "SC Miny Smart Technologies SRL",
+  regCom: "J03/2518/2018",
+  cif: "RO40231730",
+  address: "Str. Serg. T. R. Constantin Comănescu, Nr. 11C, Pitești, Județ Argeș, CP 110151",
 };
 
 export type NavItem = { label: string; href: string; children?: NavItem[] };

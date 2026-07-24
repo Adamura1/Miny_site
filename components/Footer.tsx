@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Phone } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { nav, site } from "@/lib/content";
 
 export function Footer() {
@@ -53,14 +53,22 @@ export function Footer() {
                 <Phone className="h-4 w-4" /> {site.phone}
               </a>
             </li>
+            <li className="flex items-start gap-2 text-muted">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0" /> {site.address}
+            </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-border">
-        <p className="mx-auto max-w-content px-4 py-5 text-center text-xs text-muted sm:px-6">
-          © {new Date().getFullYear()} {site.name}. Toate drepturile rezervate.
-        </p>
+        <div className="mx-auto max-w-content px-4 py-5 sm:px-6">
+          <p className="text-center text-xs text-muted">
+            {site.legalName} · Reg. com. {site.regCom} · CIF {site.cif}
+          </p>
+          <p className="mt-1 text-center text-xs text-muted">
+            © {new Date().getFullYear()} {site.name}. Toate drepturile rezervate.
+          </p>
+        </div>
       </div>
     </footer>
   );
