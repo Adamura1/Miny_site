@@ -4,14 +4,16 @@ const base = "https://miny.ro";
 
 const routes = [
   "",
-  "/despre",
-  "/solutii/smart-home",
-  "/solutii/industrial",
-  "/solutii/horeca",
-  "/solutii/it-retelistica",
-  "/solutii/fotovoltaice",
-  "/portofoliu",
-  "/contact",
+  "/automatizari",
+  "/automatizari/despre",
+  "/automatizari/solutii/smart-home",
+  "/automatizari/solutii/industrial",
+  "/automatizari/solutii/horeca",
+  "/automatizari/solutii/it-retelistica",
+  "/automatizari/solutii/fotovoltaice",
+  "/automatizari/portofoliu",
+  "/automatizari/contact",
+  "/design",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

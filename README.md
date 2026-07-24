@@ -1,10 +1,13 @@
-# Miny Smart Technologies — Website
+# Miny — Website
 
-Site de prezentare pentru **Miny Smart Technologies**, companie de inginerie și
-automatizări care oferă *ecosisteme inteligente end-to-end* pentru case, clădiri
-comerciale și spații industriale — din 2018.
+Site-ul oficial al **grupului Miny**, construit ca un singur proiect cu două
+secțiuni de brand sub același domeniu:
 
-> Proiectare · Consultanță · Configurare · Instalare · Suport & Mentenanță
+- **Miny Smart Technologies** — automatizări și inginerie (`/automatizari`)
+- **Miny Pro Design** — design și creație (`/design`) — *în lucru*
+
+O pagină principală comună (`/`) permite vizitatorului să aleagă direcția care
+îl interesează.
 
 Construit cu **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS** și
 **Framer Motion**, cu suport pentru **dark/light mode** și optimizări SEO
@@ -14,18 +17,34 @@ Construit cu **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS** și
 
 ## Cuprins
 
-- [Domenii de soluții](#domenii-de-soluții)
+- [Structura brandurilor](#structura-brandurilor)
+- [Domenii de soluții (Smart Technologies)](#domenii-de-soluții-smart-technologies)
 - [Stack tehnologic](#stack-tehnologic)
 - [Cerințe](#cerințe)
 - [Pornire rapidă](#pornire-rapidă)
 - [Scripturi disponibile](#scripturi-disponibile)
 - [Structura proiectului](#structura-proiectului)
+- [Rute](#rute)
 - [Conținut & editare](#conținut--editare)
 - [Deploy](#deploy)
 
 ---
 
-## Domenii de soluții
+## Structura brandurilor
+
+Site-ul e un singur proiect Next.js, împărțit pe secțiuni:
+
+| Rută | Brand | Stare |
+|---|---|---|
+| `/` | Landing comun — alegere între cele două branduri | ✅ activ |
+| `/automatizari` | **Miny Smart Technologies** (automatizări/inginerie) | ✅ activ |
+| `/design` | **Miny Pro Design** (design/creație) | 🚧 în lucru |
+
+Logo-ul din header duce mereu la landing-ul `/`. Meniul principal (Despre,
+Soluții, Portofoliu, Contact) aparține secțiunii **Automatizări** și duce sub
+`/automatizari/...`.
+
+## Domenii de soluții (Smart Technologies)
 
 | Domeniu | Descriere |
 |---|---|
@@ -75,37 +94,52 @@ Serverul are hot-reload — modificările apar automat.
 
 ```
 miny-site/
-├── app/                    # Rute (App Router)
-│   ├── despre/             # Pagina „Despre”
-│   ├── portofoliu/         # Portofoliu de proiecte
-│   ├── contact/            # Formular de contact
-│   ├── solutii/            # Paginile pe domenii de soluții
-│   │   ├── smart-home/
-│   │   ├── industrial/
-│   │   ├── horeca/
-│   │   ├── it-retelistica/
-│   │   └── fotovoltaice/
-│   ├── layout.tsx          # Layout global + metadata SEO
-│   ├── page.tsx            # Pagina principală
-│   ├── sitemap.ts          # Sitemap generat
-│   └── robots.ts           # robots.txt
-├── components/             # Componente reutilizabile (Header, Footer, UI…)
+├── app/                          # Rute (App Router)
+│   ├── page.tsx                  # Landing comun (alegere brand)
+│   ├── automatizari/             # ── Miny Smart Technologies ──
+│   │   ├── page.tsx              #    Home Smart Technologies
+│   │   ├── despre/               #    Pagina „Despre”
+│   │   ├── portofoliu/           #    Portofoliu de proiecte
+│   │   ├── contact/              #    Formular de contact
+│   │   └── solutii/              #    Paginile pe domenii de soluții
+│   │       ├── smart-home/
+│   │       ├── industrial/
+│   │       ├── horeca/
+│   │       ├── it-retelistica/
+│   │       └── fotovoltaice/
+│   ├── design/                   # ── Miny Pro Design (în lucru) ──
+│   │   └── page.tsx
+│   ├── layout.tsx                # Layout global + metadata SEO
+│   ├── sitemap.ts                # Sitemap generat
+│   └── robots.ts                 # robots.txt
+├── components/                   # Componente reutilizabile (Header, Footer, UI…)
 ├── lib/
-│   └── content.ts          # Sursă unică de adevăr pentru textele site-ului
-├── public/                 # Fișiere statice
-├── tailwind.config.ts      # Configurare Tailwind
-└── next.config.js          # Configurare Next.js
+│   └── content.ts                # Sursă unică de adevăr pentru textele site-ului
+├── public/                       # Fișiere statice
+├── tailwind.config.ts            # Configurare Tailwind
+└── next.config.js                # Configurare Next.js
 ```
+
+## Rute
+
+- `/` — landing comun
+- `/automatizari` — home Smart Technologies
+- `/automatizari/despre`
+- `/automatizari/solutii/{smart-home,industrial,horeca,it-retelistica,fotovoltaice}`
+- `/automatizari/portofoliu`
+- `/automatizari/contact`
+- `/design` — Miny Pro Design (placeholder)
 
 ## Conținut & editare
 
-Aproape tot textul site-ului (denumiri, soluții, feature-uri, clienți,
-statistici) este centralizat în **`lib/content.ts`**. Pentru a actualiza
-conținutul — de exemplu date de contact, liste de soluții sau proiecte din
-portofoliu — modifică acest fișier; paginile îl consumă automat.
+Aproape tot textul site-ului este centralizat în **`lib/content.ts`**:
 
-Datele de contact curente se află în obiectul `site` din `lib/content.ts`
-(`email`, `phone` etc.).
+- `site` — denumire, tagline, date de contact și date juridice (Reg. com., CIF, adresă)
+- `brands` — cele două branduri afișate pe landing
+- `nav` — meniul secțiunii Automatizări
+- restul: soluții, feature-uri, scenarii, proiecte, clienți, statistici
+
+Pentru a actualiza conținutul, modifică acest fișier — paginile îl consumă automat.
 
 ## Deploy
 

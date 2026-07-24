@@ -16,24 +16,50 @@ export const site = {
   address: "Str. Serg. T. R. Constantin Comănescu, Nr. 11C, Pitești, Județ Argeș, CP 110151",
 };
 
+// --- Cele două branduri sub umbrela Miny ---
+export const brands = [
+  {
+    slug: "automatizari",
+    href: "/automatizari",
+    name: "Miny Smart Technologies",
+    kicker: "Automatizări & Inginerie",
+    icon: "Cpu",
+    description:
+      "Ecosisteme inteligente end-to-end pentru case, clădiri comerciale și spații industriale — de la proiectare la mentenanță.",
+    cta: "Descoperă automatizările",
+    available: true,
+  },
+  {
+    slug: "design",
+    href: "/design",
+    name: "Miny Pro Design",
+    kicker: "Design & Creație",
+    icon: "PenTool",
+    description:
+      "Servicii de design și identitate vizuală. Secțiune în lucru — revino în curând.",
+    cta: "În curând",
+    available: false,
+  },
+];
+
 export type NavItem = { label: string; href: string; children?: NavItem[] };
 
 export const nav: NavItem[] = [
-  { label: "Acasă", href: "/" },
-  { label: "Despre", href: "/despre" },
+  { label: "Acasă", href: "/automatizari" },
+  { label: "Despre", href: "/automatizari/despre" },
   {
     label: "Soluții",
-    href: "/solutii/smart-home",
+    href: "/automatizari/solutii/smart-home",
     children: [
-      { label: "Smart Home", href: "/solutii/smart-home" },
-      { label: "Automatizări Industriale", href: "/solutii/industrial" },
-      { label: "Management Hotelier (HoReCa)", href: "/solutii/horeca" },
-      { label: "IT & Rețelistică", href: "/solutii/it-retelistica" },
-      { label: "Sisteme Fotovoltaice", href: "/solutii/fotovoltaice" },
+      { label: "Smart Home", href: "/automatizari/solutii/smart-home" },
+      { label: "Automatizări Industriale", href: "/automatizari/solutii/industrial" },
+      { label: "Management Hotelier (HoReCa)", href: "/automatizari/solutii/horeca" },
+      { label: "IT & Rețelistică", href: "/automatizari/solutii/it-retelistica" },
+      { label: "Sisteme Fotovoltaice", href: "/automatizari/solutii/fotovoltaice" },
     ],
   },
-  { label: "Portofoliu", href: "/portofoliu" },
-  { label: "Contact", href: "/contact" },
+  { label: "Portofoliu", href: "/automatizari/portofoliu" },
+  { label: "Contact", href: "/automatizari/contact" },
 ];
 
 // --- Abordarea end-to-end (secț. 1) ---

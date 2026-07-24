@@ -123,13 +123,13 @@ export function CTASection({
             </p>
             <div className="relative mt-8 flex flex-wrap justify-center gap-3">
               <Link
-                href="/contact"
+                href="/automatizari/contact"
                 className="rounded-full bg-accent px-6 py-3 font-semibold text-white transition-colors duration-200 hover:bg-accent-hover"
               >
                 Solicită consultanță
               </Link>
               <Link
-                href="/portofoliu"
+                href="/automatizari/portofoliu"
                 className="rounded-full border border-primary-fg/25 px-6 py-3 font-semibold text-primary-fg transition-colors duration-200 hover:bg-primary-fg/10"
               >
                 Vezi portofoliul

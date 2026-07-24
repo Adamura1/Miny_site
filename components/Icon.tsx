@@ -22,6 +22,8 @@ import {
   Printer,
   Activity,
   Zap,
+  Cpu,
+  PenTool,
   type LucideIcon,
 } from "lucide-react";
 
@@ -49,6 +51,8 @@ const map: Record<string, LucideIcon> = {
   Printer,
   Activity,
   Zap,
+  Cpu,
+  PenTool,
 };
 
 export function Icon({
